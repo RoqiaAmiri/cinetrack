@@ -1,6 +1,5 @@
 console.log("JavaScript is working!");
 
-// TRENDING MOVIEs
 
 let trendingMovies = [
   {
@@ -10,6 +9,7 @@ let trendingMovies = [
     rating: 8.2,
     picture: "images/King the Land.jpg",
     description: "A romantic comedy Korean drama."
+  
   },
   {
     title: "Zootopia",
@@ -34,9 +34,18 @@ let trendingMovies = [
     rating: 6.9,
     picture: "images/Maleficent_.jpg",
     description: "The story of a powerful fairy."
+  },
+  {
+    title: "Dear Zindagi",
+    genre: "Drama, Romance",
+    year: 2016,
+    rating: 7.4,
+    picture: "images/Dear Zindagi (2016).jpg",
+    description: "A young woman learns about life and happiness."
+    
   }
 ];
-// BOLLYWOOD MOVIES
+
 
 let bollywoodMovies = [
   {
@@ -80,8 +89,6 @@ let bollywoodMovies = [
     description: "A superhero fights against a dangerous enemy."
   }
 ];
-
-// HOLLYWOOD MOVIES
 
 
 let hollywoodMovies = [
@@ -128,8 +135,6 @@ let hollywoodMovies = [
 ];
 
 
-// OTHER MOVIES
-
 let otherMovies = [
   {
     title: "Jujo Kaisen",
@@ -171,8 +176,17 @@ let otherMovies = [
     description: "Moana is a brave young girl who travels across the ocean to save hwer island.."
   }
 ];
+let allMovies = trendingMovies.concat(
+  bollywoodMovies,
+  hollywoodMovies,
+  otherMovies
+);
 
-// CREATE MOVIE CARDS
+for (let i = 0; i < allMovies.length; i++) {
+  allMovies[i].id = i + 1;
+  allMovies[i].isWatched = false;
+  allMovies[i].isFavorite = false;
+}
 
 function displayCards(movies, elementId) {
 
@@ -189,16 +203,37 @@ function displayCards(movies, elementId) {
       description: movieDescription
     } = movies[i];
 
-    movieCards += `
-      <article class="card">
-        <img src="${moviePicture}" alt="${movieTitle}">
-        <div class="info90">
-          <span>${movieGenre}</span>
-          <h3>${movieTitle}</h3>
-          <p>${movieDescription}</p>
-        </div>
-      </article>`
-    ;
+   movieCards += `
+  <article class="card" data-id="${movies[i].id}">
+
+    <img src="${moviePicture}" alt="${movieTitle}">
+
+    <div class="info90">
+      <span>${movieGenre}</span>
+      <h3>${movieTitle}</h3>
+      <p>${movieDescription}</p>
+
+      <div class="card-actions">
+
+        <button 
+          class="favorite-btn"
+          data-action="favorite"
+          data-id="${movies[i].id}">
+          ${movies[i].isFavorite ? "♥ Favorite" : "♡ Favorite"}
+        </button>
+
+        <button 
+          class="watch-btn"
+          data-action="watch"
+          data-id="${movies[i].id}">
+          ${movies[i].isWatched ? "Watched" : "To Watch"}
+        </button>
+
+      </div>
+    </div>
+
+  </article>`
+;
   }
 
   let targetElement = document.getElementById(elementId);
@@ -211,7 +246,7 @@ function displayCards(movies, elementId) {
   targetElement.innerHTML = movieCards;
 }
 
-// DISPLAY ALL MOVIEIS
+
 
 function showAllMovies() {
 
@@ -226,25 +261,21 @@ function showAllMovies() {
 
 showAllMovies();
 
-// ==============================
-// 7. SEARCH MOVIES
-// ==============================
 
 let searchInput = document.querySelector(".search");
 
-// Get the original sections
+
 let originalSections = document.querySelectorAll(
   ".lookaway, .info, .nono, .cards"
 );
 
-// Create search results container
 let searchResults = document.createElement("div");
 
 searchResults.id = "search-results";
 searchResults.className = "cards";
 searchResults.style.display = "none";
 
-// Put search results below the top section
+
 let topSection = document.querySelector(".top");
 
 if (topSection !== null) {
@@ -257,7 +288,7 @@ if (searchInput !== null) {
 
     let searchText = searchInput.value.toLowerCase();
 
-    // If search is empty
+   
     if (searchText === "") {
 
       originalSections.forEach(function(section) {
@@ -270,27 +301,22 @@ if (searchInput !== null) {
       return;
     }
 
-    // Hide Today's Pick and movie sections
     originalSections.forEach(function(section) {
       section.style.display = "none";
     });
 
-    // Show search results
     searchResults.style.display = "";
 
-    // Combine all movies
     let allMovies = trendingMovies.concat(
       bollywoodMovies,
       hollywoodMovies,
       otherMovies
     );
 
-    // Find matching movies
     let foundMovies = allMovies.filter(function(movie) {
       return movie.title.toLowerCase().includes(searchText);
     });
 
-    // Display results
     if (foundMovies.length === 0) {
 
       searchResults.innerHTML = "<p>No movies found!</p>";
@@ -304,29 +330,88 @@ if (searchInput !== null) {
   });
 
 }
-// Creat a new movie object that includes:
-// -Title
-// - Genre
-// - Year
-// - Rating
-// - Picture
-// - Discription
 
-// push and add this new moviw to the movies Array. 
-// i will push this movie to trending movies...
-//  END🙌
+document.addEventListener("click", function(event) {
 
-let newMovie = {
-    title: "Dear Zindagi",
-    genre: "Drama, Romance",
-    year: 2016,
-    rating: 7.4,
-    picture: "images/Dear Zindagi (2016).jpg",
-    description: "A young woman learns about life and happiness."
-  };
+  let button = event.target.closest("button[data-action]");
 
-  trendingMovies.push(newMovie);
-  displayCards(trendingMovies, "trending-movies");
+  if (button === null) {
+    return;
+  }
+
+  let movieId = Number(button.dataset.id);
+
+  let selectedMovie = allMovies.find(function(movie) {
+    return movie.id === movieId;
+  });
+
+  if (selectedMovie === undefined) {
+    return;
+  }
+
+  if (button.dataset.action === "favorite") {
+
+    selectedMovie.isFavorite = !selectedMovie.isFavorite;
+
+  }
+
+  if (button.dataset.action === "watch") {
+
+    selectedMovie.isWatched = !selectedMovie.isWatched;
+
+  }
+
+  if (searchInput !== null && searchInput.value.trim() !== "") {
+
+    searchInput.dispatchEvent(new Event("input"));
+
+  } else {
+
+    showAllMovies();
+
+  }
+
+});
+
+let movieDialog = document.getElementById("movie-dialog");
+
+document.addEventListener("click", function(event) {
+
+  let card = event.target.closest(".card");
+
+  if (card === null) {
+    return;
+  }
+
+  if (event.target.closest("button")) {
+    return;
+  }
+
+  let movieId = Number(card.dataset.id);
+
+  let movie = allMovies.find(function(item) {
+    return item.id === movieId;
+  });
+
+  if (movie === undefined) {
+    return;
+  }
+
+  document.getElementById("dialog-picture").src = movie.picture;
+  document.getElementById("dialog-title").textContent = movie.title;
+  document.getElementById("dialog-genre").textContent = movie.genre;
+  document.getElementById("dialog-year").textContent = movie.year;
+  document.getElementById("dialog-rating").textContent = movie.rating + "/10";
+  document.getElementById("dialog-description").textContent = movie.description;
+
+  movieDialog.showModal();
+
+});
+
+document.getElementById("close-dialog").addEventListener("click", function() {
+  movieDialog.close();
+});
+  
 
 
 

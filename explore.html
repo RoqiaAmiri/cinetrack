@@ -1,0 +1,179 @@
+
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>CineTrack - Explore</title>
+
+  <link rel="stylesheet" href="mylist.css">
+  <link rel="stylesheet" href="explore.css">
+
+  <script src="script.js" defer></script>
+</head>
+
+<body class="dark">
+
+
+  <div class="bar">
+
+    <nav>
+
+      <h2 id="cinetrack">CineTrack</h2>
+
+      <ul class="links">
+
+        <li><a href="index.html">Home</a></li>
+        <li><a href="mylist.html">My List</a></li>
+        <li><a href="mylist.html">Favorites</a></li>
+        <li><a href="explore.html">Explore</a></li>
+        <li><a href="index.html">About</a></li>
+        <li><a href="index.html">Setting</a></li>
+
+      </ul>
+
+      <div class="three">
+        <p class="your">Your Stats</p>
+        <div>Total <span>12</span></div>
+        <div>Watched <span>7</span></div>
+        <div>Watchlist <span>5</span></div>
+      </div>
+
+    </nav>
+
+  </div>
+
+
+  <div class="top">
+
+    <div class="searchbar">
+      <input class="search" type="search" placeholder="Search Movies...">
+    </div>
+
+    <button class="add" onclick="window.location.href='explore.html'">
+      + Add Movies
+    </button>
+
+    <img src="images/51721095718844093.jpg" alt="Profile">
+
+  </div>
+
+
+  <main class="explore-main">
+
+    <h1>Explore Movies</h1>
+
+    <p class="explore-subtitle">
+      Add new movies to your CineTrack collection.
+    </p>
+    <section class="form-section">
+
+      <h2>Add a New Movie</h2>
+
+      <form id="add-movie-form">
+
+        <div class="form-group">
+
+          <label for="movie-title">Movie Title</label>
+
+          <input
+            type="text"
+            id="movie-title"
+            placeholder="Enter movie title"
+            required>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="movie-genre">Genre</label>
+
+          <input
+            type="text"
+            id="movie-genre"
+            placeholder="Example: Action, Romance"
+            required>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="movie-year">Release Year</label>
+
+          <input
+            type="number"
+            id="movie-year"
+            placeholder="2024"
+            min="1900"
+            max="2100"
+            required>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="movie-rating">Rating</label>
+
+          <input
+            type="number"
+            id="movie-rating"
+            placeholder="Example: 8.5"
+            min="0"
+            max="10"
+            step="0.1"
+            required>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="movie-picture">Picture Path</label>
+
+          <input
+            type="text"
+            id="movie-picture"
+            placeholder="images/movie.jpg"
+            required>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="movie-description">Description</label>
+
+          <textarea
+            id="movie-description"
+            placeholder="Write a short description..."
+            required></textarea>
+
+        </div>
+
+
+        <button type="submit" class="submit-movie">
+          + Add Movie
+        </button>
+
+        <p id="form-message"></p>
+
+      </form>
+
+    </section>
+
+    <section class="recent-section">
+
+      <h2>Recently Added Movies</h2>
+
+      <div id="explore-movies" class="cards"></div>
+
+    </section>
+
+  </main>
+
+</body>
+</html>

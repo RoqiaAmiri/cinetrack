@@ -1,0 +1,156 @@
+
+
+.explore-main {
+  margin-left: 280px;
+  padding: 35px 30px;
+  color: #e8eaf6;
+}
+
+.explore-main h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.explore-subtitle {
+  color: #aaa;
+  margin-bottom: 30px;
+}
+
+
+.form-section {
+  max-width: 650px;
+  padding: 25px;
+  background: #171a3a;
+  border: 1px solid #292d55;
+  border-radius: 15px;
+}
+
+.form-section h2 {
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #d9d9e8;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #292d55;
+  border-radius: 8px;
+  background: #090d29;
+  color: white;
+  outline: none;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #9146E8;
+}
+
+.form-group textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+
+.submit-movie {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #4169E1, #9146E8);
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.submit-movie:hover {
+  opacity: 0.85;
+}
+
+#form-message {
+  margin-top: 15px;
+  color: #b9a2ff;
+}
+
+
+.recent-section {
+  margin-top: 45px;
+}
+
+.recent-section h2 {
+  margin-bottom: 20px;
+}
+
+#explore-movies {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+
+
+
+@media (max-width: 1100px) {
+
+  #explore-movies {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 750px) {
+
+  .explore-main {
+    margin-left: 90px;
+    padding: 25px 15px;
+  }
+
+  #explore-movies {
+    grid-template-columns: 1fr;
+  }
+
+}
+.watch-action,
+.favorite-action {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    margin-top: 8px;
+    transition: 0.3s;
+}
+
+.watch-action {
+    background-color: #292044;
+    color: white;
+}
+
+.favorite-action {
+    background-color: #f3e8f5;
+    color: #8b3a75;
+}
+
+.watch-action:hover,
+.favorite-action:hover {
+    opacity: 0.8;
+}
+
+.favorite-action.is-favorite {
+    background-color: #8b3a75;
+    color: white;
+}
+
+.featured .favorite-btn.is-favorite {
+    color: #e84393;
+}

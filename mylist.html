@@ -6,6 +6,7 @@
     <title>My List</title>
     <link rel="stylesheet" href="mylist.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+     <script src="script.js"></script>
 </head>
 <body>
  <body class="dark">
@@ -28,7 +29,8 @@
     <div class="sortby">
     <p>Sort by:</p>
 
-    <select>
+    <select id="sort-by">
+         <option value="default">Default</option>
         <option value="title">Title</option>
         <option value="year">Year</option>
         <option value="rating">Rating</option>
@@ -240,6 +242,7 @@
             <div>Watched <span>7</span></div>
             <div>Watchlist<span>5</span></div>
             </div>
+           
            
 </body>
 </html>
